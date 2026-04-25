@@ -1,0 +1,43 @@
+import 'package:flutter/material.dart';
+import 'package:karmakavya/core/app/app_text.dart';
+import 'package:karmakavya/core/theme/app_colors.dart';
+import 'package:karmakavya/core/theme/app_text_style.dart';
+import 'package:karmakavya/core/theme/dimension.dart';
+
+class BrandLogo extends StatelessWidget {
+  const BrandLogo({
+    super.key,
+    this.size = 48,
+  });
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(kPadding16),
+          decoration: BoxDecoration(
+            color: context.colors.brandColor?.withValues(alpha: 0.1),
+            shape: BoxShape.circle,
+          ),
+          child: Icon(
+            Icons.flutter_dash,
+            size: size,
+            color: context.colors.brandColor,
+          ),
+        ),
+        kVSizedBox1,
+        Text(
+          AppText.appName,
+          style: context.textStyles.titleLarge?.copyWith(
+            color: context.colors.textPrimary,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
+    );
+  }
+}
