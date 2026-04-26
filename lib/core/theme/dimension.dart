@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 const kHBox0 = 4.0;
 const kHBox1 = 8.0;
+const kHBox1_5 = 12.0;
 const kHBox2 = 16.0;
+const kHBox2_5 = 20.0;
 const kHBox3 = 24.0;
 const kHBox4 = 32.0;
 const kHBox5 = 40.0;
@@ -11,7 +13,9 @@ const kHBox7 = 64.0;
 
 const kVBox0 = 4.0;
 const kVBox1 = 8.0;
+const kVBox1_5 = 12.0;
 const kVBox2 = 16.0;
+const kVBox2_5 = 20.0;
 const kVBox3 = 24.0;
 const kVBox4 = 32.0;
 const kVBox5 = 40.0;

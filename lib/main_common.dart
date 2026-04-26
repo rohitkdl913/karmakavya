@@ -22,7 +22,7 @@ class App extends StatelessWidget {
           : false,
       theme: ThemeData(
         fontFamily: "TiktokSans",
-        extensions: [AppColors.light, AppTextStyles.defaults],
+        extensions: [AppColors.sandalwood, AppTextStyles.defaults],
       ),
       routerConfig: router,
     );

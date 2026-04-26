@@ -1,136 +1,192 @@
 import 'package:flutter/material.dart';
-import 'package:zren/mvvm.dart';
 import 'package:karmakavya/core/theme/app_colors.dart';
 import 'package:karmakavya/core/theme/app_text_style.dart';
 import 'package:karmakavya/core/theme/dimension.dart';
-import 'package:karmakavya/features/home/presentation/controller/home_controller.dart';
-import 'package:karmakavya/features/home/presentation/controller/home_state.dart';
+import 'package:karmakavya/features/home/data/home_repository.dart';
+import 'package:karmakavya/features/home/presentation/widget/panchanga_card.dart';
+import 'package:karmakavya/features/home/presentation/widget/quick_grid.dart';
+import 'package:karmakavya/features/home/presentation/widget/rashifal_card.dart';
+import 'package:karmakavya/features/home/presentation/widget/festivals_card.dart';
+import 'package:karmakavya/features/home/presentation/widget/bhakti_sadana_card.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int _navIndex = 0;
 
   @override
   Widget build(BuildContext context) {
-    return ZrenProvider(
-      create: () => HomeController(),
-      child: ZrenConsumer<HomeController, HomeState, HomeEffect>(
-        listener: (context, effect) {
-          if (effect is ShowHomeError) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(effect.message),
-                backgroundColor: context.colors.danger,
+    return Scaffold(
+      backgroundColor: context.colors.background,
+      body: SafeArea(
+        child: Column(
+          children: [
+            _AppBar(),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: kPadding16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: kPadding12),
+                    PanchangaCard(data: HomeRepository.panchanga),
+                    const SizedBox(height: kPadding20),
+                    QuickGrid(items: HomeRepository.quickItems),
+                    const SizedBox(height: kPadding20),
+                    _SectionHeader(title: "Today's Rashifal"),
+                    const SizedBox(height: kPadding8),
+                    RashifalCard(data: HomeRepository.rashifal),
+                    const SizedBox(height: kPadding20),
+                    _SectionHeader(title: 'Upcoming Festivals'),
+                    const SizedBox(height: kPadding8),
+                    FestivalsCard(festivals: HomeRepository.festivals),
+                    const SizedBox(height: kPadding20),
+                    _SectionHeader(title: 'Bhakti Sadana'),
+                    const SizedBox(height: kPadding8),
+                    BhaktiSadanaCard(items: HomeRepository.bhaktiItems),
+                    const SizedBox(height: kPadding24),
+                  ],
+                ),
               ),
-            );
-          }
-        },
-        builder: (context, state, controller) {
-          return Scaffold(
-            backgroundColor: context.colors.background,
-            body: SafeArea(
-              child: state is HomeLoading
-                  ? Center(
-                      child: CircularProgressIndicator(
-                        color: context.colors.brandColor,
-                      ),
-                    )
-                  : Padding(
-                      padding: const EdgeInsets.all(kPadding24),
-                      child: Column(
-                        children: [
-                          const Spacer(),
-                          _buildHeader(context),
-                          const Spacer(),
-                          _buildActionCard(context, controller),
-                          const Spacer(),
-                        ],
-                      ),
-                    ),
             ),
-          );
-        },
+          ],
+        ),
+      ),
+      bottomNavigationBar: _BottomNavBar(
+        currentIndex: _navIndex,
+        onTap: (i) => setState(() => _navIndex = i),
       ),
     );
   }
+}
 
-  Widget _buildHeader(BuildContext context) {
-    return Column(
+class _AppBar extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(kPadding16, kPadding12, kPadding16, 4),
+      child: Row(
+        children: [
+          Container(
+            width: 32,
+            height: 32,
+            decoration: BoxDecoration(
+              color: context.colors.brandColor,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Center(
+              child: Text(
+                'क',
+                style: TextStyle(
+                  color: context.colors.buttonText,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  height: 1,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: kPadding8),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'bugso1',
+                style: context.textStyles.labelLarge?.copyWith(
+                  color: context.colors.textPrimary,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              Text(
+                'संस्कारात् द्विज उच्यते',
+                style: context.textStyles.overline?.copyWith(
+                  color: context.colors.textSecondary,
+                  fontStyle: FontStyle.italic,
+                ),
+              ),
+            ],
+          ),
+          const Spacer(),
+          Icon(Icons.notifications_outlined, size: 22, color: context.colors.textSecondary),
+          const SizedBox(width: kPadding12),
+          CircleAvatar(
+            radius: 16,
+            backgroundColor: context.colors.divider?.withAlpha(60),
+            child: Icon(Icons.person_outline_rounded, size: 18, color: context.colors.textSecondary),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({required this.title});
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
       children: [
-        Container(
-          padding: const EdgeInsets.all(kPadding24),
-          decoration: BoxDecoration(
-            color: context.colors.brandColor?.withValues(alpha: 0.1),
-            shape: BoxShape.circle,
-          ),
-          child: Icon(
-            Icons.check_circle_outline,
-            size: 64,
-            color: context.colors.brandColor,
-          ),
-        ),
-        kVSizedBox4,
-        Text(
-          "Welcome Home!",
-          style: context.textStyles.headingLarge?.copyWith(
-            color: context.colors.textPrimary,
-            fontWeight: FontWeight.w700,
-          ),
-          textAlign: TextAlign.center,
-        ),
-        kVSizedBox2,
-        Text(
-          "Your Flutter project is ready.\nStart building amazing features.",
-          style: context.textStyles.bodyLarge?.copyWith(
-            color: context.colors.textSecondary,
-          ),
-          textAlign: TextAlign.center,
-        ),
+        Text(title, style: context.textStyles.labelLarge?.copyWith(color: context.colors.textPrimary, fontWeight: FontWeight.w600)),
+        const Spacer(),
+        Text('See more', style: context.textStyles.labelSmall?.copyWith(color: context.colors.brandColor, fontWeight: FontWeight.w500)),
       ],
     );
   }
+}
 
-  Widget _buildActionCard(BuildContext context, dynamic controller) {
+class _BottomNavBar extends StatelessWidget {
+  const _BottomNavBar({required this.currentIndex, required this.onTap});
+  final int currentIndex;
+  final ValueChanged<int> onTap;
+
+  static const _items = [
+    (Icons.home_rounded, 'Home'),
+    (Icons.explore_outlined, 'Explore'),
+    (Icons.calendar_month_rounded, 'Panchanga'),
+    (Icons.chat_bubble_outline_rounded, 'Chat'),
+    (Icons.settings_outlined, 'Settings'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(kPadding24),
+      height: 60,
       decoration: BoxDecoration(
-        color: context.colors.cardColor,
-        borderRadius: BorderRadius.circular(kRadius24),
-        boxShadow: [
-          BoxShadow(
-            color: context.colors.shadow ?? Colors.black12,
-            blurRadius: 16,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        color: context.colors.background,
+        border: Border(top: BorderSide(color: context.colors.divider ?? Colors.grey.shade300, width: 1)),
       ),
-      child: Column(
-        children: [
-          Text(
-            "Quick Actions",
-            style: context.textStyles.headingSmall?.copyWith(
-              color: context.colors.textPrimary,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          kVSizedBox3,
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: () => controller.init(),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: context.colors.brandColor,
-                foregroundColor: context.colors.buttonText,
-                padding: const EdgeInsets.all(kPadding16),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(kRadius12),
-                ),
-                elevation: 0,
+      child: Row(
+        children: List.generate(_items.length, (i) {
+          final active = i == currentIndex;
+          return Expanded(
+            child: GestureDetector(
+              onTap: () => onTap(i),
+              behavior: HitTestBehavior.opaque,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(_items[i].$1, size: 22, color: active ? context.colors.brandColor : context.colors.textSecondary),
+                  const SizedBox(height: 3),
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    width: active ? 4 : 0,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: context.colors.brandColor,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                ],
               ),
-              child: const Text("Refresh Data"),
             ),
-          ),
-        ],
+          );
+        }),
       ),
     );
   }

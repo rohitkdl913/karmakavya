@@ -15,4 +15,6 @@ class AppText {
   static const existingAccountMsg = "Already a user?";
 
   static const homeScreenMsg = "Welcome User";
+  static const next = 'Next';
+  static const getStarted = 'Get Started';
 }

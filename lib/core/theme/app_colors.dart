@@ -47,52 +47,106 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color? shimmerBase;
   final Color? shimmerHighlight;
 
-  static const AppColors light = AppColors(
-    brandColor: Color(0xFF4F46E5), // Indigo
-    danger: Color(0xFFEF4444), // Red
-    cardColor: Color(0xFFFFFFFF), // White
-    background: Color(0xFFF9FAFB), // Near white
-    surface: Color(0xFFFFFFFF), // White
-    textPrimary: Color(0xFF111827), // Gray 900
-    textSecondary: Color(0xFF6B7280), // Gray 500
-    textHint: Color(0xFF9CA3AF), // Gray 400
-    success: Color(0xFF22C55E), // Green
-    warning: Color(0xFFF59E0B), // Amber
-    info: Color(0xFF3B82F6), // Blue
-    divider: Color(0xFFE5E7EB), // Gray 200
-    shadow: Color(0x1A000000), // Black 10%
-    inputFill: Color(0xFFF3F4F6), // Gray 100
-    inputBorder: Color(0xFFD1D5DB), // Gray 300
-    buttonText: Color(0xFFFFFFFF), // White
-    iconPrimary: Color(0xFF111827), // Gray 900
-    iconSecondary: Color(0xFF6B7280), // Gray 500
-    overlay: Color(0x80000000), // Black 50%
-    shimmerBase: Color(0xFFE5E7EB), // Gray 200
-    shimmerHighlight: Color(0xFFF9FAFB), // Gray 50
+  static const AppColors ivory = AppColors(
+    brandColor: Color(0xFFE0AA3E),
+
+    danger: Color(0xFFE63946),
+
+    cardColor: Color(0xFFFFFFFF),
+    background: Color(0xFFFFF8F0),
+    surface: Color(0xFFFFFFFF),
+
+    textPrimary: Color(0xFF1F2937),
+    textSecondary: Color(0xFF6B7280),
+    textHint: Color(0xFF9CA3AF),
+
+    success: Color(0xFF2A9D8F),
+    warning: Color(0xFFF4A261),
+    info: Color(0xFF3A86FF),
+
+    divider: Color(0xFFEAE2D6),
+    shadow: Color(0x14000000),
+
+    inputFill: Color(0xFFF7F1E8),
+    inputBorder: Color(0xFFE5D8C3),
+
+    buttonText: Color(0xFF000000),
+
+    iconPrimary: Color(0xFF1F2937),
+    iconSecondary: Color(0xFF6B7280),
+
+    overlay: Color(0x66000000),
+
+    shimmerBase: Color(0xFFEAE2D6),
+    shimmerHighlight: Color(0xFFFDF8F2),
   );
 
-  static const AppColors dark = AppColors(
-    brandColor: Color(0xFF818CF8), // Indigo 400
-    danger: Color(0xFFF87171), // Red 400
-    cardColor: Color(0xFF1F2937), // Gray 800
-    background: Color(0xFF111827), // Gray 900
-    surface: Color(0xFF1F2937), // Gray 800
-    textPrimary: Color(0xFFF9FAFB), // Gray 50
-    textSecondary: Color(0xFF9CA3AF), // Gray 400
-    textHint: Color(0xFF6B7280), // Gray 500
-    success: Color(0xFF4ADE80), // Green 400
-    warning: Color(0xFFFBBF24), // Amber 400
-    info: Color(0xFF60A5FA), // Blue 400
-    divider: Color(0xFF374151), // Gray 700
-    shadow: Color(0x33000000), // Black 20%
-    inputFill: Color(0xFF374151), // Gray 700
-    inputBorder: Color(0xFF4B5563), // Gray 600
-    buttonText: Color(0xFFFFFFFF), // White
-    iconPrimary: Color(0xFFF9FAFB), // Gray 50
-    iconSecondary: Color(0xFF9CA3AF), // Gray 400
-    overlay: Color(0x99000000), // Black 60%
-    shimmerBase: Color(0xFF374151), // Gray 700
-    shimmerHighlight: Color(0xFF4B5563), // Gray 600
+  static const AppColors midnight = AppColors(
+    brandColor: Color(0xFFE0AA3E),
+
+    danger: Color(0xFFEF4444),
+
+    cardColor: Color(0xFF1A1A1D),
+    background: Color(0xFF0D0D0F),
+    surface: Color(0xFF1A1A1D),
+
+    textPrimary: Color(0xFFF5F5F5),
+    textSecondary: Color(0xFFB3B3B3),
+    textHint: Color(0xFF7A7A7A),
+
+    success: Color(0xFF4ADE80),
+    warning: Color(0xFFFBBF24),
+    info: Color(0xFF60A5FA),
+
+    divider: Color(0xFF2A2A2E),
+    shadow: Color(0x66000000),
+
+    inputFill: Color(0xFF2A2A2E),
+    inputBorder: Color(0xFF3A3A3F),
+
+    buttonText: Color(0xFF000000),
+
+    iconPrimary: Color(0xFFF5F5F5),
+    iconSecondary: Color(0xFF9CA3AF),
+
+    overlay: Color(0x99000000),
+
+    shimmerBase: Color(0xFF2A2A2E),
+    shimmerHighlight: Color(0xFF3A3A3F),
+  );
+
+  static const AppColors sandalwood = AppColors(
+    brandColor: Color(0xFFE0AA3E),
+
+    danger: Color(0xFFB23A48),
+
+    cardColor: Color(0xFFF4ECE3),
+    background: Color(0xFFFAF6F0),
+    surface: Color(0xFFFFFFFF),
+
+    textPrimary: Color(0xFF3B2D26),
+    textSecondary: Color(0xFF7C5B4B),
+    textHint: Color(0xFFA1887F),
+
+    success: Color(0xFF6A994E),
+    warning: Color(0xFFD4A373),
+    info: Color(0xFF6C757D),
+
+    divider: Color(0xFFE6DCD1),
+    shadow: Color(0x1A3B2D26),
+
+    inputFill: Color(0xFFF1E6D8),
+    inputBorder: Color(0xFFD6C3B3),
+
+    buttonText: Color(0xFF000000),
+
+    iconPrimary: Color(0xFF3B2D26),
+    iconSecondary: Color(0xFF7C5B4B),
+
+    overlay: Color(0x803B2D26),
+
+    shimmerBase: Color(0xFFEDE3D9),
+    shimmerHighlight: Color(0xFFF8F3EE),
   );
 
   @override
@@ -190,5 +244,5 @@ class AppColors extends ThemeExtension<AppColors> {
 
 extension AppColorsExtension on BuildContext {
   AppColors get colors =>
-      Theme.of(this).extension<AppColors>() ?? AppColors.light;
+      Theme.of(this).extension<AppColors>() ?? AppColors.sandalwood;
 }
